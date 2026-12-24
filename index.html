@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Screw This Puzzle, a screw puzzle game by Fireproof Sheep</title>
-<meta name="description" content="Take apart cakes, frogs and a flying horse, one screw at a time. Free on Android.">
+<meta name="description" content="Take apart cakes, frogs and a flying horse, one screw at a time. Free on iPhone and Android.">
 <meta name="theme-color" content="#1B0F3B">
 <link rel="canonical" href="https://fireproofsheep.com/">
 <link rel="icon" href="/img/icon-180.png">
@@ -12,10 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fireproofsheep.com/">
 <meta property="og:title" content="Screw This Puzzle">
-<meta property="og:description" content="Take apart cakes, frogs and a flying horse, one screw at a time. Free on Android.">
+<meta property="og:description" content="Take apart cakes, frogs and a flying horse, one screw at a time. Free on iPhone and Android.">
 <meta property="og:image" content="https://fireproofsheep.com/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/LilitaOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+  if (/Android/i.test(navigator.userAgent)) document.documentElement.className = 'android';
+  else if (/iPhone|iPod/i.test(navigator.userAgent)) document.documentElement.className = 'iphone';
+</script>
 <style>
   @font-face { font-family: Lilita; src: url(/fonts/LilitaOne-Regular.ttf) format("truetype"); font-display: swap; }
   :root { color-scheme: dark; --ink: #1B0F3B; --text: #FFFFFF; --soft: #D3C8F2; --gold: #FFD23F; --pad: max(20px, env(safe-area-inset-left)); }
@@ -36,6 +40,8 @@
   .play { display: inline-block; padding: 15px 30px 17px; border-radius: 18px; background: var(--gold); color: var(--ink); font-size: 24px; line-height: 1.1; text-decoration: none; box-shadow: 0 6px 0 #B77A00; transition: transform .08s, box-shadow .08s; }
   .play:hover { background: #FFDD66; }
   .play:active { transform: translateY(5px); box-shadow: 0 1px 0 #B77A00; }
+  .stores { display: flex; flex-wrap: wrap; gap: 20px 16px; justify-content: center; }
+  .android .on-iphone, .iphone .on-android { display: none; }   /* a phone sees only its own store; a computer sees both */
   .small { color: var(--soft); font-size: 15px; margin: 18px 0 0; max-width: 36ch; }
 
   .stage { position: relative; width: min(74vw, 300px); margin: 44px 0 0; }
@@ -53,7 +59,7 @@
   .way h2 { font-size: 32px; line-height: 1.1; margin: 14px 0 0; }
   .way p { margin: 0; color: var(--soft); max-width: 29ch; text-wrap: balance; }
 
-  .again { text-align: center; margin: 0; padding: 84px var(--pad) 0; }
+  .again { margin: 0; padding: 84px var(--pad) 0; }
   footer { max-width: 1040px; margin: 84px auto 0; padding: 22px var(--pad) 44px; border-top: 1px solid #43317A; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; justify-content: center; font-size: 15px; color: var(--soft); }
   footer a { padding: 6px 0; }
 
@@ -65,6 +71,7 @@
     .hero::before { height: 760px; background: linear-gradient(transparent 55%, var(--ink)), linear-gradient(90deg, rgba(27,15,59,.82), rgba(27,15,59,.25)), url(/img/glass.webp) 50% 60% / cover; }
     .studio { grid-column: 1 / -1; }
     .copy { align-self: center; }
+    .copy .stores { justify-content: start; }
     h1 { margin-top: 0; }
     .stage { width: 310px; justify-self: center; margin-top: 24px; }
   }
@@ -77,8 +84,11 @@
   <div class="copy">
     <h1>Screw This Puzzle</h1>
     <p class="lead">Take apart cakes, frogs and a flying horse, one screw at a time.</p>
-    <a class="play" href="https://play.google.com/store/apps/details?id=com.fireproofsheep.screwpuzzle&amp;referrer=utm_source%3Dfireproofsheep.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome">Play free on Android</a>
-    <p class="small">iPhone version coming soon. For adults 18 and older. Has ads and optional purchases.</p>
+    <div class="stores">
+      <a class="play on-iphone" href="https://apps.apple.com/app/screw-this-puzzle/id6840294702">Play free on iPhone</a>
+      <a class="play on-android" href="https://play.google.com/store/apps/details?id=com.fireproofsheep.screwpuzzle&amp;referrer=utm_source%3Dfireproofsheep.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome">Play free on Android</a>
+    </div>
+    <p class="small">For adults 18 and older. Has ads and optional purchases.</p>
   </div>
   <div class="stage">
     <div class="phone"><video id="demo" src="/img/play.mp4" poster="/img/play.jpg" autoplay muted loop playsinline aria-label="A level being played: screws fly out of a birthday cake into colored boxes and the combo climbs"></video></div>
@@ -108,7 +118,10 @@
     </div>
   </section>
 
-  <p class="again"><a class="play" href="https://play.google.com/store/apps/details?id=com.fireproofsheep.screwpuzzle&amp;referrer=utm_source%3Dfireproofsheep.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome">Get it on Google Play</a></p>
+  <div class="again stores">
+    <a class="play on-iphone" href="https://apps.apple.com/app/screw-this-puzzle/id6840294702">Get it on the App Store</a>
+    <a class="play on-android" href="https://play.google.com/store/apps/details?id=com.fireproofsheep.screwpuzzle&amp;referrer=utm_source%3Dfireproofsheep.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhome">Get it on Google Play</a>
+  </div>
 </main>
 
 <footer>

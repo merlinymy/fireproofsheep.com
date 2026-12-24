@@ -6,19 +6,19 @@
 <meta name="robots" content="noindex">
 <title>Get Screw This Puzzle</title>
 <script>
-  // The short address for videos and profiles: Android goes straight to Google Play. Everyone else gets the home page.
-  // When the iPhone version is out, put its App Store address in IPHONE and iPhones go straight there too.
+  // The short address for videos and profiles: Android goes straight to Google Play, iPhones to the App Store. Everyone else gets the home page.
   // ?from=tiktok (letters, digits and dashes) names where the visitor came from in Play Console's install sources.
-  const IPHONE = '';
+  const IPHONE = 'https://apps.apple.com/app/screw-this-puzzle/id6840294702';
   const from = (new URLSearchParams(location.search).get('from') || 'short-link').replace(/[^a-z0-9-]/gi, '').slice(0, 30);
   const store = 'https://play.google.com/store/apps/details?id=com.fireproofsheep.screwpuzzle&referrer=' +
     encodeURIComponent('utm_source=' + from + '&utm_medium=social&utm_campaign=play');
   const ua = navigator.userAgent;
-  location.replace(/Android/i.test(ua) ? store : /iPhone|iPod/i.test(ua) && IPHONE ? IPHONE : '/');
+  location.replace(/Android/i.test(ua) ? store : /iPhone|iPod/i.test(ua) ? IPHONE : '/');
 </script>
 <style>body { margin: 0; padding: 48px 24px; background: #1B0F3B; color: #fff; font: 18px/1.5 system-ui, sans-serif; text-align: center; } a { color: #FFD23F; }</style>
 </head>
 <body>
+<p><a href="https://apps.apple.com/app/screw-this-puzzle/id6840294702">Get Screw This Puzzle on the App Store</a></p>
 <p><a href="https://play.google.com/store/apps/details?id=com.fireproofsheep.screwpuzzle">Get Screw This Puzzle on Google Play</a></p>
 <p><a href="/">See the game first</a></p>
 </body>
